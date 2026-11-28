@@ -6,22 +6,22 @@ body:
   - type: input
     id: theme
     attributes:
-      label: Theme
-      placeholder: "Example: themes/youtube"
+      label: Site
+      placeholder: "Example: YouTube"
     validations:
       required: true
   - type: input
     id: version
     attributes:
-      label: Theme version
-      description: The @version number shown in Stylus or your userscript manager.
+      label: Tasteful OLED version
+      description: The version number shown in Violentmonkey or ScriptCat.
     validations:
       required: true
   - type: input
     id: environment
     attributes:
       label: Browser or app version
-      placeholder: "Example: Firefox 146, Stylus 2.3"
+      placeholder: "Example: Firefox 146, Violentmonkey 2.31"
     validations:
       required: true
   - type: textarea

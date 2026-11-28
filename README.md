@@ -17,32 +17,33 @@ Every theme here follows the same rules:
 - Thin borders separate surfaces, because shadows barely show this close to black.
 - Images, video and user content are never inverted or dimmed.
 
-## Themes
+## Supported sites
 
-| App | Type | Install | Last tested |
-| --- | --- | --- | --- |
-| | | | |
+One userscript covers every site below. Install it once, and it picks the right theme on each site.
 
-No themes are published yet. Want one for a specific app? [Request it](https://github.com/TastefulOLED/Tasteful-OLED/issues/new?template=theme-request.yml).
+| Site | Notes |
+| --- | --- |
+| AniList | Applies while AniList's dark theme is on |
+| GitHub | Applies to the "Dark default" theme |
+| Letterboxd | |
+| Reddit | New Reddit, while its dark theme is on. Old Reddit isn't covered |
+| YouTube | Applies while YouTube's dark theme is on. The Ambient mode glow is turned off |
+| Radarr, Sonarr, Prowlarr | Self-hosted, on their default ports (7878, 8989, 9696) on localhost or your local network |
 
-## Installing
+Want another site? [Request it](https://github.com/TastefulOLED/Tasteful-OLED/issues/new?template=theme-request.yml).
 
-### Userstyles (`.user.css`)
-
-1. Install the [Stylus](https://github.com/openstyles/stylus) browser extension. It's available for Firefox and Chromium browsers.
-2. Click the install link in the table above. Stylus opens the style and shows an install button.
-3. Stylus checks for updates on its own. Each theme's `@updateURL` points back to this repo.
-
-### Userscripts (`.user.js`)
+## Install
 
 1. Install a userscript manager. [Violentmonkey](https://violentmonkey.github.io/) and [ScriptCat](https://scriptcat.org/) both work, and both are open source.
-2. Click the install link in the table above and confirm.
+2. [Install Tasteful OLED](https://raw.githubusercontent.com/TastefulOLED/Tasteful-OLED/main/tasteful-oled.user.js). Your userscript manager opens the script and asks you to confirm.
 
-### App theme files
-
-Desktop and mobile apps each load themes their own way. Every app folder has a README with the steps for that app.
+There's nothing to set up afterward. Your userscript manager checks this repo for new versions and updates the script on its own.
 
 ## FAQ
+
+### Can I change how dark it is?
+
+No. Tasteful OLED is opinionated on purpose. Each site gets one look, with no sliders, toggles or menus. If something looks wrong, [open an issue](https://github.com/TastefulOLED/Tasteful-OLED/issues/new?template=broken-theme.yml).
 
 ### Is this an AMOLED theme?
 
@@ -66,7 +67,7 @@ Sometimes. Themes build on the app's own color variables where possible, which s
 
 ## Contributing
 
-New themes, fixes and screenshots are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md), and copy the files in [templates/](templates/) to begin a new theme.
+New sites and fixes are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

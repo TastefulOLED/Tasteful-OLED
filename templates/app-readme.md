@@ -8,7 +8,7 @@ An OLED and AMOLED friendly theme for APP_NAME. APP_NAME's own colors brought cl
 
 [Install with Stylus](https://raw.githubusercontent.com/TastefulOLED/Tasteful-OLED/main/themes/app-slug/app-slug.user.css)
 
-New to userstyles? The [install guide](../../README.md#installing) covers setup.
+New to userstyles? Install [Stylus](https://github.com/openstyles/stylus) first.
 
 ## What it changes
 
