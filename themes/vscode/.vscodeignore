@@ -1,0 +1,6 @@
+# Only package.json, the theme, the icon, README, CHANGELOG and LICENSE ship.
+generate.py
+dump-colors.js
+effective-colors.json
+*.vsix
+before-after.png
