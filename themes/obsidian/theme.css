@@ -1,0 +1,14 @@
+/* Tasteful OLED for Obsidian: https://github.com/TastefulOLED/Tasteful-OLED/tree/main/themes/obsidian
+   Built by generate.py from the default dark theme of Obsidian 1.15.1.
+   Surfaces lowered by OKLab L 0.2264 so --color-base-00 is pure black,
+   then spread with L' = top * (L / top) ^ 0.4. */
+.theme-dark {
+  --color-base-00: oklch(0.0000 0 0); /* was #1c1c1c, renders #000000 */
+  --color-base-05: oklch(0.0872 0 0); /* was #212121, renders #020202 */
+  --color-base-10: oklch(0.0996 0 0); /* was #232323, renders #030303 */
+  --color-base-20: oklch(0.1230 0 0); /* was #282828, renders #060606 */
+  --color-base-25: oklch(0.1440 0 0); /* was #2e2e2e, renders #0a0a0a */
+  --color-base-30: oklch(0.1583 0 0); /* was #333333, renders #0d0d0d */
+  --color-base-35: oklch(0.1858 0 0); /* was #3f3f3f, renders #131313 */
+  --color-base-40: oklch(0.2231 0 0); /* was #555555, renders #1b1b1b */
+}
