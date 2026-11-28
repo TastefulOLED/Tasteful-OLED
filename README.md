@@ -21,6 +21,7 @@ One userscript covers every site below. Install it once, and it picks the right 
 | Site | Surfaces | Notes |
 | --- | --- | --- |
 | AniList | Neutral gray | Applies while AniList's dark theme is on |
+| Codeberg | Neutral gray | Applies to the Codeberg Dark theme, and to Codeberg Auto with a dark system theme. The footer is pure black, and the page, boxes, menus and buttons stay a step above it. The blue navbar keeps its color |
 | Claude | Neutral gray | Applies while Claude's dark theme is on, or System with a dark system theme. The page is pure black, and the sidebar, cards, composer and menus stay a step above it |
 | GitHub | Neutral gray | Applies to the "Dark default" theme |
 | Grok | Neutral gray | Applies while Grok's dark theme is on. Covers the chat app, the dashboard, and the Premium and offer pop-ups. The page is pure black, and the sidebar buttons, cards, the composer and menus stay a step above it |
