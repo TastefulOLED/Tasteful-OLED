@@ -28,6 +28,7 @@ One userscript covers every site below. Install it once, and it picks the right 
 | Google Search | Neutral gray | Applies while Google's dark theme is on. Covers the homepage and every search tab (All, Images, Videos, News, Shopping...) on www.google.com and Google's country domains |
 | Letterboxd | Neutral gray | Light menus and panels are turned dark, and blue background textures are removed |
 | Nyaa | Neutral gray | On by default, built from Nyaa's dark theme whatever its Dark Mode is set to. The navbar is lifted to a gray step above the black page. Use **Tasteful OLED: Toggle** in the footer to turn it off and back to Nyaa's Light or Dark theme |
+| PCGamingWiki | Neutral gray | PCGamingWiki only has a light theme, so this builds a dark one from it in OKLab. The page is pure black, tables and panels stay a step above it, and the blue table heads, buttons and store colors are kept. The skin's navy icons are lifted so they stay visible |
 | Reddit | Neutral gray | New Reddit, while its dark theme is on. Old Reddit isn't covered |
 | SeaDex | Neutral gray | Applies while SeaDex's dark theme is on |
 | Wikipedia and its sister sites | Neutral gray | On by default, shown as **Tasteful OLED** under Appearance > Color. Pick Light, Dark or Automatic there to turn it off. Covers every language, the mobile site, Wiktionary, Wikiquote, Wikibooks, Wikisource, Wikinews, Wikiversity, Wikivoyage, Wikidata, Wikifunctions, MediaWiki.org, Commons, Meta-Wiki and Wikispecies |
