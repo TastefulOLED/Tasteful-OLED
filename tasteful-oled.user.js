@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Tasteful OLED
 // @namespace    https://github.com/TastefulOLED/Tasteful-OLED
-// @version      1.4.0
+// @version      1.4.1
 // @description  OLED friendly dark themes for AniList, GitHub, Letterboxd, Nyaa, Prowlarr, Radarr, Reddit, Sonarr, Wikipedia and YouTube. One script, no settings.
 // @author       Tasteful OLED
 // @license      MIT
@@ -761,10 +761,10 @@
       });
       // Nyaa's navbar (.navbar-inverse, #191919) is darker than its page. Mirrored, it becomes a
       // gray step above the black page instead of disappearing into it.
-      const MIRROR = /.navbar-inverse/;
+      const MIRROR = /\.navbar-inverse/;
       const rewrite = (css, base) => css
-        .replace(/([^{}]+){([^{}]*)}/g, (m, sel, body) => {
-          if (/^s*@/.test(sel)) return m;
+        .replace(/([^{}]+)\{([^{}]*)\}/g, (m, sel, body) => {
+          if (/^\s*@/.test(sel)) return m;
           const mirror = MIRROR.test(sel);
           return sel + '{' + body.replace(SURFACE, (d, sep, ws, prop, colon, value) => sep + ws + prop + colon + fixValue(value, mirror)) + '}';
         })
