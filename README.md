@@ -1,34 +1,31 @@
 # Tasteful OLED
 
-OLED and AMOLED friendly themes, userstyles and userscripts that keep each app's own colors.
+OLED and AMOLED friendly dark themes for the sites you use every day, in one userscript.
 
-Most AMOLED themes paint everything #000000, make the text pure white, and stop there. The app loses its character along with its layout. A blue-gray app turns into the same flat black as every other app, panels blend into each other, and the white text glares at night.
+Most AMOLED themes paint every surface #000000 and stop there. Cards, menus and sidebars melt into the background, and you lose the layout along with the gray.
 
-Tasteful OLED takes each app's own dark theme and brings it as close to black as it can go without losing the app's color. A blue-gray app stays blue-gray, only much darker. Panels, menus and inputs sit a few steps above the background, so you can still see the layout. Accent colors, links and status colors stay the ones the app's designers picked, and text is a soft off-white.
+Tasteful OLED starts from each site's own dark theme and lowers it until the darkest surface is pure black. Every layer above it moves down by the same perceived amount, so cards, menus and hover states stay a step apart instead of being crushed into one black. Links, buttons and accent colors stay exactly as the site ships them.
 
-## The rules
+## How it works
 
-Every theme here follows the same rules:
-
-- The background sits just above black, tinted with the app's own background color.
-- Raised surfaces step up in small, even increments.
-- The app's accent, brand and status colors stay. A color only changes if it fails contrast, and then only its lightness changes.
-- Body text is off-white, never #ffffff.
-- Thin borders separate surfaces, because shadows barely show this close to black.
-- Images, video and user content are never inverted or dimmed.
+- The darkest surface on each site becomes #000000, so those OLED pixels switch off.
+- The other surfaces keep their spacing. The shift is measured in perceptual lightness (OKLab), which stays even near black, so the steps between layers still read as steps.
+- On most sites, the blue-gray surfaces become neutral gray at the same perceived lightness. Radarr, Sonarr and Prowlarr keep their own tint.
+- Accent, link and status colors are never changed.
+- Images, video and other content are never inverted or dimmed.
 
 ## Supported sites
 
 One userscript covers every site below. Install it once, and it picks the right theme on each site.
 
-| Site | Notes |
-| --- | --- |
-| AniList | Applies while AniList's dark theme is on |
-| GitHub | Applies to the "Dark default" theme |
-| Letterboxd | |
-| Reddit | New Reddit, while its dark theme is on. Old Reddit isn't covered |
-| YouTube | Applies while YouTube's dark theme is on. The Ambient mode glow is turned off |
-| Radarr, Sonarr, Prowlarr | Self-hosted, on their default ports (7878, 8989, 9696) on localhost or your local network |
+| Site | Surfaces | Notes |
+| --- | --- | --- |
+| AniList | Neutral gray | Applies while AniList's dark theme is on |
+| GitHub | Neutral gray | Applies to the "Dark default" theme |
+| Letterboxd | Neutral gray | Light menus and panels are turned dark, and blue background textures are removed |
+| Reddit | Neutral gray | New Reddit, while its dark theme is on. Old Reddit isn't covered |
+| YouTube | Neutral gray | Applies while YouTube's dark theme is on. The Ambient mode glow is turned off |
+| Radarr, Sonarr, Prowlarr | Keeps the app's tint | Self-hosted, on their default ports (7878, 8989, 9696) on localhost or your local network |
 
 Want another site? [Request it](https://github.com/TastefulOLED/Tasteful-OLED/issues/new?template=theme-request.yml).
 
@@ -47,23 +44,19 @@ No. Tasteful OLED is opinionated on purpose. Each site gets one look, with no sl
 
 ### Is this an AMOLED theme?
 
-Close to one. "AMOLED theme" usually means a pure #000000 background. Tasteful OLED backgrounds sit just above that, at about 3% lightness, and keep the app's own tint. They're built for OLED and AMOLED screens, and they still look like the app you know.
+Yes. The darkest surface on every supported site is pure black. The difference from a typical AMOLED theme is that the layers above it aren't flattened into the same black.
 
-### Why not pure black?
+### Why isn't everything pure black?
 
-Pure black erases the app's own color, so every app ends up looking the same. Near-black keeps the app's tint, so it still looks like itself.
+If every surface is #000000, a card looks the same as the page behind it and a menu looks the same as the sidebar. Keeping the layers a step apart is what keeps the site usable.
 
-### Does a near-black theme save battery?
+### Does it save battery?
 
-On OLED and AMOLED screens, nearly as much as pure black. An OLED pixel's power draw follows how much light it gives off, and a pixel at #080808 gives off about 0.2% of the light of a white one. On an LCD the backlight is always on, so you get the look without the battery savings.
+On OLED and AMOLED screens, yes. A pure black pixel is switched off, and an OLED pixel's power draw follows how much light it gives off, so the near-black layers draw very little too. On an LCD the backlight is always on, so you get the look without the battery savings.
 
-### Why isn't the text pure white?
+### Will it break when a site updates?
 
-Pure white on a near-black background is about as much contrast as a screen can show. At night the letters can look like they're glowing or bleeding, and many people find it tiring to read. Off-white text (#e6e6e6) on #080808 still has a contrast ratio of about 16.1:1, well above the 4.5:1 that WCAG asks for.
-
-### Will a theme break when the app updates?
-
-Sometimes. Themes build on the app's own color variables where possible, which survive most redesigns. When one breaks, [report it](https://github.com/TastefulOLED/Tasteful-OLED/issues/new?template=broken-theme.yml) with the app version.
+Sometimes. Most of the themes work by overriding the site's own color variables, which survive most redesigns. When one breaks, [report it](https://github.com/TastefulOLED/Tasteful-OLED/issues/new?template=broken-theme.yml) with the site and your browser version.
 
 ## Contributing
 
@@ -71,4 +64,4 @@ New sites and fixes are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-[MIT](LICENSE). Use the themes, fork them, ship them in your own projects.
+[MIT](LICENSE). Use it, fork it, ship it in your own projects.

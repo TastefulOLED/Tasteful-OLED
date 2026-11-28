@@ -2,7 +2,7 @@
 
 ## Checklist
 
-- [ ] Follows [the rules](https://github.com/TastefulOLED/Tasteful-OLED#the-rules)
+- [ ] Follows [how it works](https://github.com/TastefulOLED/Tasteful-OLED#how-it-works)
 - [ ] `version` bumped in `src/meta.json`
 - [ ] Ran `node build.mjs` and committed `tasteful-oled.user.js`
 - [ ] Tested in Violentmonkey or ScriptCat

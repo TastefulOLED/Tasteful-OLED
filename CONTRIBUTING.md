@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping. Every theme follows [the rules in the README](README.md#the-rules), and pull requests get reviewed against them.
+Thanks for helping. Every site follows [the approach in the README](README.md#how-it-works), and pull requests get reviewed against it.
 
 ## How the userscript is built
 
