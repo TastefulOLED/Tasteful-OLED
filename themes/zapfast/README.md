@@ -4,15 +4,15 @@ An OLED and AMOLED friendly theme for [ZapFast](https://zapfast.rocks), the nati
 
 ## Install
 
-1. [Download OLED.json](https://raw.githubusercontent.com/TastefulOLED/Tasteful-OLED/main/themes/zapfast/OLED.json). If your browser opens it as text, save the page as `OLED.json`.
-2. In ZapFast, open **Settings → Appearance → Open themes folder** and move `OLED.json` into that folder.
+1. [Download Tasteful OLED.json](https://raw.githubusercontent.com/TastefulOLED/Tasteful-OLED/main/themes/zapfast/Tasteful%20OLED.json). If your browser opens it as text, save the page as `Tasteful OLED.json`.
+2. In ZapFast, open **Settings → Appearance → Open themes folder** and move `Tasteful OLED.json` into that folder.
 3. On macOS and Windows, run `zapfast reload-themes`. On Linux, ZapFast picks up the file on its own.
-4. Pick **OLED** in the Theme picker.
+4. Pick **Tasteful OLED** in the Theme picker.
 
 On Linux you can do steps 1 and 2 in one command:
 
 ```sh
-curl -fLo ~/.config/zapfast/themes/OLED.json https://raw.githubusercontent.com/TastefulOLED/Tasteful-OLED/main/themes/zapfast/OLED.json
+curl -fLo ~/.config/zapfast/themes/"Tasteful OLED.json" https://raw.githubusercontent.com/TastefulOLED/Tasteful-OLED/main/themes/zapfast/Tasteful%20OLED.json
 ```
 
 ZapFast doesn't update theme files, so download it again to get a newer version.
