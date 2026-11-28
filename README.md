@@ -27,7 +27,15 @@ One userscript covers every site below. Install it once, and it picks the right 
 | YouTube | Neutral gray | Applies while YouTube's dark theme is on. The Ambient mode glow is turned off |
 | Radarr, Sonarr, Prowlarr | Keeps the app's tint | Self-hosted, on their default ports (7878, 8989, 9696) on localhost or your local network |
 
-Want another site? [Request it](https://github.com/TastefulOLED/Tasteful-OLED/issues/new?template=theme-request.yml).
+### Apps
+
+Apps get their own theme file, installed through the app's theme settings.
+
+| App | Surfaces | Install |
+| --- | --- | --- |
+| [ZapFast](https://zapfast.rocks) | Keeps the app's tint | [ZapFast theme](themes/zapfast) |
+
+Want another site or app? [Request it](https://github.com/TastefulOLED/Tasteful-OLED/issues/new?template=theme-request.yml).
 
 ## Install
 
