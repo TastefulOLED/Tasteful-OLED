@@ -4,11 +4,19 @@
  *   few surfaces hard-coded outside the variables (nav, quick search, footer, landing hero,
  *   list-editor banner tint). Text, links and accent colours are never touched.
  * - Monotone: each surface becomes an achromatic gray with the same OKLab lightness.
- * - Black point: Lr = OKLab lightness with Ottosson's toe (perceptually even near black);
- *     Lr' = softKnee(Lr - blackPoint) / softKnee(1 - blackPoint)
- *   so everything at or below the black point is pure black (pixels off on OLED) and the
- *   surfaces above it keep their relative steps.
- * - The black point sits on the darkest AniList surface (6,12,19): only it is pure black.
+ * - Black point: Lr = OKLab lightness with Ottosson's toe (perceptually even near black).
+ *   Everything at or below the black point is pure black (pixels off on OLED).
+ * - OLED curve: with x = Lr - blackPoint, each surface becomes
+ *     Lr' = LIFT * (1 - e^(-x / EPS)) + SLOPE * x
+ *   The first term lifts every real surface to at least the first visible step above black
+ *   (#050505), and the second keeps the layers above it spaced at 60% of their distance from
+ *   the page, which keeps the page-to-card step of the earlier theme (cards #0b0b0b).
+ * - The black point sits on the page background (11,22,34, --color-background): the page is
+ *   pure black, and cards, the nav, menus and inputs stay a step above it. The near-identical
+ *   tones (foreground-grey/blue, the footer, quick search, landing hero) go black with it.
+ * - The sunken wells below the page (6,12,19: progress bars, activity history squares and
+ *   dialog inputs) are reflected around the black point first, so they stay a step above
+ *   black instead of disappearing into it. Shadows below the page simply go black.
  * - Only active while AniList's Dark theme (or System theme in dark mode) is on.
  */
 export default {
@@ -54,8 +62,10 @@ export default {
     ];
 
     // ---- settings ----
-    const BLACK_POINT = 0.0599;   // Lr of 6,12,19 (--color-foreground-grey-dark), the darkest surface
-    const KNEE = 0.02;            // shoulder width of the soft clip (in Lr units)
+    const BLACK_POINT = 0.0958;   // Lr of 11,22,34 (--color-background), the page background
+    const FLOOR = 5;              // first visible step above black, as an sRGB gray level
+    const EPS = 0.01;             // how quickly a surface reaches that step (in Lr units)
+    const SLOPE = 0.6;            // spacing kept between the layers above it
 
     // ---- colour maths (OKLab) ----
     const toLin = (c) => { c /= 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
@@ -74,18 +84,22 @@ export default {
     const toe = (L) => 0.5 * (K3 * L - K1 + Math.sqrt((K3 * L - K1) ** 2 + 4 * K2 * K3 * L));
     const toeInv = (Lr) => (Lr * Lr + K1 * Lr) / (K3 * (Lr + K2));
     const grayFromL = (L) => toSrgb(Math.max(0, L) ** 3); // achromatic OKLab → sRGB
-    const knee = (x) => (x <= 0 ? 0 : x < KNEE ? (x * x) / (2 * KNEE) : x - KNEE / 2);
+    const LIFT = toe(Math.cbrt(toLin(FLOOR)));            // Lr of the FLOOR gray
+    const curve = (x) => (x <= 0 ? 0 : LIFT * (1 - Math.exp(-x / EPS)) + SLOPE * x);
+    // Wells drawn below the page, mirrored around the black point so they stay visible
+    const MIRROR = new Set(['--color-foreground-grey-dark', '--color-foreground-blue-dark']);
     // surface colour [r,g,b] → monotone gray value (0..255) at black point bp
-    const surfaceGray = (rgb, bp) => {
-      const Lr = toe(oklab(rgb[0], rgb[1], rgb[2]).L);
-      return grayFromL(toeInv(knee(Lr - bp) / knee(1 - bp)));
+    const surfaceGray = (rgb, bp, mirror) => {
+      let Lr = toe(oklab(rgb[0], rgb[1], rgb[2]).L);
+      if (mirror && Lr < bp) Lr = 2 * bp - Lr;
+      return grayFromL(toeInv(curve(Lr - bp)));
     };
 
     const buildCss = () => {
       const bp = BLACK_POINT;
-      const tri = (rgb) => { const g = surfaceGray(rgb, bp); return g + ',' + g + ',' + g; };
+      const tri = (rgb, mirror) => { const g = surfaceGray(rgb, bp, mirror); return g + ',' + g + ',' + g; };
       let css = '.site-theme-dark {';
-      for (const k in VARS) css += '\n    ' + k + ': ' + tri(VARS[k]) + ' !important;';
+      for (const k in VARS) css += '\n    ' + k + ': ' + tri(VARS[k], MIRROR.has(k)) + ' !important;';
       css += '\n  }';
       for (const [sel, prop, rgb, a] of HARDCODED) css += '\n  ' + sel + ' { ' + prop + ': rgba(' + tri(rgb) + ',' + a + ') !important; }';
       return css;
