@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Tasteful OLED
 // @namespace    https://github.com/TastefulOLED/Tasteful-OLED
-// @version      1.1.0
+// @version      1.2.0
 // @description  OLED friendly dark themes for AniList, GitHub, Letterboxd, Prowlarr, Radarr, Reddit, Sonarr, Wikipedia and YouTube. One script, no settings.
 // @author       Tasteful OLED
 // @license      MIT
@@ -1783,23 +1783,32 @@
   /*
    * Wikipedia and its sister sites
    * How it works
-   * - Adds a "Tasteful OLED" option to the Color group of the Appearance menu, after Automatic,
-   *   Light and Dark, on desktop and on the mobile site (menu and Settings page). The choice is
-   *   kept in the userscript manager's storage, so picking it once turns it on for every
-   *   language and every sister site. Picking any of Wikipedia's own options turns it off.
+   * - Tasteful OLED is the default color mode while the script is installed. It shows up as
+   *   "Tasteful OLED" in the Color group of the Appearance menu, after Automatic, Light and Dark,
+   *   on desktop and on the mobile site. Picking one of the wiki's own options turns it off, and
+   *   picking Tasteful OLED again turns it back on. The choice is kept in the userscript
+   *   manager's storage, so it is shared by every language and every sister site.
    * - Covers Wikipedia, Wiktionary, Wikiquote, Wikibooks, Wikisource, Wikinews, Wikiversity,
    *   Wikivoyage, Wikidata, Wikifunctions, MediaWiki.org, Wikimedia Commons, Meta-Wiki,
    *   Wikispecies, Incubator and the www.<project>.org portals.
-   * - While it's on, the wiki's own Dark mode is used as the base (the html element is kept on
-   *   "skin-theme-clientpref-night"), and the Codex color variables are set to the Dark mode
-   *   palette below, with two changes:
-   *   - Neutral surfaces (the --background-color-* grays) are darkened in OKLab lightness with
-   *     Ottosson's toe, with the black point on the darkest surface (#101418), so the page is
-   *     #000000 and panels, menus, inputs and hover states stay a step above it.
-   *   - Blue-gray surfaces, borders and text become neutral gray at the same perceived
-   *     lightness. Text, borders and dividers keep their lightness, so contrast never drops.
-   * - Links, accent, status, diff and highlight colors stay exactly as Dark mode ships them,
-   *   and images are left as Dark mode shows them.
+   * - The wiki's own Dark mode is the base: the html element is kept on
+   *   "skin-theme-clientpref-night". Nothing about that palette is hard-coded. It is read from
+   *   the page while the script's own overrides are switched off:
+   *   - Wiki pages: every color custom property, as the browser computes it in Dark mode.
+   *   - Portals: the custom properties in their prefers-color-scheme: dark rules.
+   *   - Hard-coded backgrounds in Dark mode rules (wiki site styles such as the Main Page) are
+   *     found in the same pass.
+   *   The last palette read is saved, so the next page starts with it at document-start
+   *   instead of flashing the plain Dark mode. FALLBACK below only covers the very first visit.
+   * - Each color is then mapped by its value:
+   *   - Neutral surfaces (--background-color-*, plus anything equal to the page background) are
+   *     darkened in OKLab lightness with Ottosson's toe, with the black point on the page
+   *     background, so the page is #000000 and panels, menus, inputs and hover states stay a
+   *     step above it.
+   *   - Other neutral grays (text, borders, icons) become neutral gray at the same lightness, so
+   *     contrast never drops.
+   *   - Links, accent, status, diff and highlight colors, translucent overlays and whites are
+   *     never changed, and images are left as Dark mode shows them.
    */
   sites.push({
     name: 'Wikipedia',
@@ -1829,194 +1838,55 @@
     },
     run() {
 
-      // ---- Dark mode (Codex night theme) palette, as the wikis ship it ----
-      const NIGHT = {
-        '--accent-color-base':                             '#36c',
-        '--background-color-backdrop-dark':                'rgba(255,255,255,0.65)',
-        '--background-color-backdrop-light':               'rgba(0,0,0,0.65)',
+      // ---- first visit only: a few Dark mode values until the real palette has been read ----
+      const FALLBACK = {
         '--background-color-base':                         '#101418',
-        '--background-color-base-fixed':                   '#fff',
-        '--background-color-button-quiet--active':         'rgba(0,24,73,0.082)',
-        '--background-color-button-quiet--hover':          'rgba(0,24,73,0.027)',
-        '--background-color-content-added':                '#233566',
-        '--background-color-content-removed':              '#453217',
-        '--background-color-destructive':                  '#bf3c2c',
-        '--background-color-destructive--active':          '#612419',
-        '--background-color-destructive--focus':           '#6485d1',
-        '--background-color-destructive--hover':           '#9f3526',
-        '--background-color-destructive-subtle':           '#3c1a13',
-        '--background-color-destructive-subtle--active':   '#9f3526',
-        '--background-color-destructive-subtle--hover':    '#612419',
-        '--background-color-disabled':                     '#404244',
-        '--background-color-disabled-subtle':              '#27292d',
-        '--background-color-error':                        '#f54739',
-        '--background-color-error--active':                '#bf3c2c',
-        '--background-color-error--hover':                 '#d74032',
-        '--background-color-error-subtle':                 '#3c1a13',
-        '--background-color-error-subtle--active':         '#9f3526',
-        '--background-color-error-subtle--hover':          '#612419',
-        '--background-color-input-binary--checked':        '#36c',
-        '--background-color-interactive':                  '#27292d',
-        '--background-color-interactive--active':          '#54595d',
-        '--background-color-interactive--hover':           '#404244',
-        '--background-color-interactive-subtle':           '#202122',
-        '--background-color-interactive-subtle--active':   '#404244',
-        '--background-color-interactive-subtle--hover':    '#27292d',
-        '--background-color-inverted':                     '#f8f9fa',
-        '--background-color-neutral':                      '#27292d',
         '--background-color-neutral-subtle':               '#202122',
-        '--background-color-notice-subtle':                '#27292d',
-        '--background-color-option-blue':                  '#233566',
-        '--background-color-option-green':                 '#153d31',
-        '--background-color-option-lime':                  '#183f20',
-        '--background-color-option-maroon':                '#512e2e',
-        '--background-color-option-orange':                '#572c19',
-        '--background-color-option-pink':                  '#4e2c40',
-        '--background-color-option-purple':                '#353262',
-        '--background-color-option-red':                   '#612419',
-        '--background-color-option-yellow':                '#453217',
-        '--background-color-progressive':                  '#36c',
-        '--background-color-progressive--active':          '#233566',
-        '--background-color-progressive--focus':           '#6485d1',
-        '--background-color-progressive--hover':           '#3056a9',
-        '--background-color-progressive-subtle':           '#1b223d',
-        '--background-color-progressive-subtle--active':   '#3056a9',
-        '--background-color-progressive-subtle--hover':    '#233566',
-        '--background-color-success-subtle':               '#132821',
-        '--background-color-tab-list-item-framed--active': 'rgba(255,255,255,0.65)',
-        '--background-color-tab-list-item-framed--hover':  'rgba(255,255,255,0.3)',
-        '--background-color-target-text':                  '#572c19',
-        '--background-color-warning-subtle':               '#2d2212',
-        '--border-color-base':                             '#72777d',
-        '--border-color-content-added':                    '#233566',
-        '--border-color-content-removed':                  '#987027',
-        '--border-color-destructive':                      '#f54739',
-        '--border-color-destructive--active':              '#fea898',
-        '--border-color-destructive--focus':               '#6485d1',
-        '--border-color-destructive--hover':               '#fd7865',
-        '--border-color-disabled':                         '#54595d',
-        '--border-color-divider':                          '#a2a9b1',
-        '--border-color-emphasized':                       '#eaecf0',
-        '--border-color-error':                            '#f54739',
-        '--border-color-error--active':                    '#fea898',
-        '--border-color-error--hover':                     '#fd7865',
-        '--border-color-input--hover':                     '#72777d',
-        '--border-color-input-binary':                     '#72777d',
-        '--border-color-input-binary--active':             '#a6bbf5',
-        '--border-color-input-binary--checked':            '#6485d1',
-        '--border-color-input-binary--focus':              '#6485d1',
-        '--border-color-input-binary--hover':              '#88a3e8',
-        '--border-color-interactive':                      '#72777d',
-        '--border-color-interactive--active':              '#c8ccd1',
-        '--border-color-interactive--hover':               '#a2a9b1',
-        '--border-color-inverted':                         '#101418',
-        '--border-color-inverted-fixed':                   '#fff',
-        '--border-color-muted':                            '#404244',
-        '--border-color-notice':                           '#72777d',
-        '--border-color-option-blue':                      '#6485d1',
-        '--border-color-option-green':                     '#099979',
-        '--border-color-option-lime':                      '#259948',
-        '--border-color-option-maroon':                    '#b57775',
-        '--border-color-option-orange':                    '#d46926',
-        '--border-color-option-pink':                      '#b5739e',
-        '--border-color-option-purple':                    '#8d7ebd',
-        '--border-color-option-red':                       '#f54739',
-        '--border-color-option-yellow':                    '#ab7f2a',
-        '--border-color-progressive':                      '#6485d1',
-        '--border-color-progressive--active':              '#a6bbf5',
-        '--border-color-progressive--focus':               '#6485d1',
-        '--border-color-progressive--hover':               '#88a3e8',
-        '--border-color-subtle':                           '#54595d',
-        '--border-color-success':                          '#099979',
-        '--border-color-warning':                          '#ab7f2a',
-        '--border-color-warning--active':                  '#edb537',
-        '--border-color-warning--hover':                   '#ca982e',
-        '--box-shadow-color-alpha-base':                   'rgba(0,0,0,0.87)',
-        '--box-shadow-color-base':                         '#72777d',
-        '--box-shadow-color-destructive--focus':           '#6485d1',
-        '--box-shadow-color-inverted':                     '#000',
-        '--box-shadow-color-progressive--active':          '#233566',
-        '--box-shadow-color-progressive--focus':           '#6485d1',
-        '--box-shadow-color-progressive-selected':         '#88a3e8',
-        '--box-shadow-color-progressive-selected--active': '#b6d4fb',
-        '--box-shadow-color-progressive-selected--hover':  '#a6bbf5',
+        '--background-color-neutral':                      '#27292d',
+        '--background-color-interactive':                  '#27292d',
+        '--background-color-interactive-subtle':           '#202122',
         '--color-base':                                    '#eaecf0',
-        '--color-base--hover':                             '#f8f9fa',
-        '--color-base--subtle':                            '#a2a9b1',
-        '--color-base-fixed':                              '#202122',
-        '--color-content-added':                           '#80cdb3',
-        '--color-content-removed':                         '#fd7865',
-        '--color-destructive':                             '#fd7865',
-        '--color-destructive--active':                     '#ffc8bd',
-        '--color-destructive--focus':                      '#36c',
-        '--color-destructive--hover':                      '#fea898',
-        '--color-destructive--visited':                    '#c99391',
-        '--color-destructive--visited--active':            '#e8cecd',
-        '--color-destructive--visited--hover':             '#dcb5b3',
-        '--color-disabled':                                '#54595d',
-        '--color-disabled-emphasized':                     '#72777d',
-        '--color-emphasized':                              '#f8f9fa',
-        '--color-error':                                   '#fd7865',
-        '--color-error--active':                           '#ffc8bd',
-        '--color-error--hover':                            '#fea898',
-        '--color-icon-error':                              '#f54739',
-        '--color-icon-notice':                             '#72777d',
-        '--color-icon-progressive':                        '#6485d1',
-        '--color-icon-success':                            '#099979',
-        '--color-icon-warning':                            '#ab7f2a',
-        '--color-inverted':                                '#101418',
-        '--color-inverted-fixed':                          '#fff',
-        '--color-link':                                    '#88a3e8',
-        '--color-link--active':                            '#b6d4fb',
-        '--color-link--focus':                             '#36c',
-        '--color-link--hover':                             '#a6bbf5',
-        '--color-link--visited':                           '#a799cd',
-        '--color-link--visited--active':                   '#d9d0e9',
-        '--color-link--visited--hover':                    '#c5b9dd',
-        '--color-link-red':                                '#fd7865',
-        '--color-link-red--active':                        '#ffc8bd',
-        '--color-link-red--focus':                         '#36c',
-        '--color-link-red--hover':                         '#fea898',
-        '--color-link-red--visited':                       '#c99391',
-        '--color-link-red--visited--active':               '#e8cecd',
-        '--color-link-red--visited--hover':                '#dcb5b3',
-        '--color-neutral':                                 '#c8ccd1',
-        '--color-notice':                                  '#a2a9b1',
-        '--color-option-blue':                             '#88a3e8',
-        '--color-option-green':                            '#2cb491',
-        '--color-option-lime':                             '#5db26c',
-        '--color-option-maroon':                           '#c99391',
-        '--color-option-orange':                           '#f97f26',
-        '--color-option-pink':                             '#c690b4',
-        '--color-option-purple':                           '#a799cd',
-        '--color-option-red':                              '#fd7865',
-        '--color-option-yellow':                           '#ca982e',
-        '--color-placeholder':                             '#72777d',
-        '--color-progressive':                             '#88a3e8',
-        '--color-progressive--active':                     '#b6d4fb',
-        '--color-progressive--focus':                      '#36c',
-        '--color-progressive--hover':                      '#a6bbf5',
         '--color-subtle':                                  '#a2a9b1',
-        '--color-success':                                 '#2cb491',
-        '--color-visited':                                 '#a799cd',
-        '--color-visited--active':                         '#d9d0e9',
-        '--color-visited--hover':                          '#c5b9dd',
-        '--color-warning':                                 '#ca982e',
-        '--outline-color-progressive--focus':              '#36c',
+        '--border-color-base':                             '#72777d',
+        '--border-color-subtle':                           '#54595d',
+        '--color-link':                                    '#88a3e8',
+        '--color-progressive':                             '#88a3e8',
       };
 
       // ---- settings ----
-      const KEY = 'wikipedia';                 // storage key, shared by every site above
+      const KEY = 'wikipedia';                 // on/off, shared by every site above
+      const PALETTE_KEY = 'wikipedia-palette'; // last Dark mode palette read
       const CLASS = 'tasteful-oled';
+      const NIGHT = 'skin-theme-clientpref-night';
+      const BASE = '--background-color-base';
       const KNEE = 0.02;                       // shoulder width of the soft clip (in Lr units)
-      const isSurfaceVar = (k) =>
-        (k.startsWith('--background-color-') && k !== '--background-color-inverted') ||
-        k === '--border-color-inverted' || k === '--color-inverted';
+
+      // ---- storage ----
+      // Kept by the userscript manager, so it is shared by every domain above. Cookies on the
+      // current domain are the fallback for managers without GM_getValue.
+      const hasGM = typeof GM_getValue === 'function' && typeof GM_setValue === 'function';
+      const domain = location.hostname.split('.').slice(-2).join('.');
+      const load = (key, def) => {
+        if (hasGM) return GM_getValue(key, def);
+        try { return JSON.parse(localStorage.getItem('tasteful-oled:' + key)) ?? def; } catch (e) { return def; }
+      };
+      const store = (key, value) => {
+        if (hasGM) GM_setValue(key, value);
+        else try { localStorage.setItem('tasteful-oled:' + key, JSON.stringify(value)); } catch (e) { /* storage off */ }
+      };
+      // On unless the user picked one of the wiki's own options.
+      const isOn = () => hasGM
+        ? GM_getValue(KEY, true) !== false
+        : !document.cookie.split('; ').includes('tastefulOled=0');
+      const save = (on) => {
+        if (hasGM) GM_setValue(KEY, on);
+        else document.cookie = 'tastefulOled=' + (on ? '1' : '0') + '; max-age=31536000; domain=.' + domain + '; path=/; samesite=lax; secure';
+      };
 
       // ---- colour maths (OKLab) ----
       const toLin = (c) => { c /= 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
       const toSrgb = (l) => { const v = l <= 0.0031308 ? 12.92 * l : 1.055 * l ** (1 / 2.4) - 0.055; return Math.max(0, Math.min(255, Math.round(v * 255))); };
-      function oklab(r, g, b) {
+      function oklab({ r, g, b }) {
         const R = toLin(r), G = toLin(g), B = toLin(b);
         const l = Math.cbrt(0.4122214708 * R + 0.5363325363 * G + 0.0514459929 * B);
         const m = Math.cbrt(0.2119034982 * R + 0.6806995451 * G + 0.1073969566 * B);
@@ -2032,48 +1902,132 @@
       const grayFromL = (L) => toSrgb(Math.max(0, L) ** 3); // achromatic OKLab → sRGB
       const knee = (x) => (x <= 0 ? 0 : x < KNEE ? (x * x) / (2 * KNEE) : x - KNEE / 2);
       const isNeutral = (o) => o.C < 0.004 || (o.C < 0.035 && o.h > 215 && o.h < 275);
-      const rgb = (hex) => {
-        let h = hex.slice(1);
-        if (h.length === 3) h = [...h].map((c) => c + c).join('');
-        return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
-      };
       const gray = (g) => '#' + g.toString(16).padStart(2, '0').repeat(3);
 
-      const BLACK_POINT = toe(oklab(...rgb(NIGHT['--background-color-base'])).L);
-      function mapColor(name, value) {
-        if (!/^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(value)) return value;   // rgba overlays stay
-        const o = oklab(...rgb(value));
+      // '#rgb', '#rrggbb', '#rrggbbaa', 'rgb()' and 'rgba()' → {r, g, b, a}, anything else → null
+      function parse(v) {
+        v = String(v).trim().toLowerCase();
+        let m = v.match(/^#([0-9a-f]{3,8})$/);
+        if (m) {
+          let h = m[1];
+          if (h.length === 3 || h.length === 4) h = [...h].map((c) => c + c).join('');
+          if (h.length !== 6 && h.length !== 8) return null;
+          const n = (i) => parseInt(h.slice(i, i + 2), 16);
+          return { r: n(0), g: n(2), b: n(4), a: h.length === 8 ? n(6) / 255 : 1 };
+        }
+        m = v.match(/^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)(?:[\s,/]+([\d.]+%?))?\s*\)$/);
+        if (m) {
+          const a = m[4] === undefined ? 1 : m[4].endsWith('%') ? parseFloat(m[4]) / 100 : parseFloat(m[4]);
+          return { r: +m[1], g: +m[2], b: +m[3], a };
+        }
+        return null;
+      }
+
+      // One color → its Tasteful OLED value. surface: darken to the black point.
+      function mapColor(value, surface, blackPoint) {
+        const c = parse(value);
+        if (!c || c.a < 1) return value;                                   // overlays stay
+        const o = oklab(c);
         if (!isNeutral(o) || grayFromL(o.L) >= 250) return value;         // accents and whites stay
         let L = o.L;
-        if (isSurfaceVar(name)) L = toeInv(knee(toe(L) - BLACK_POINT) / knee(1 - BLACK_POINT));
+        if (surface) L = toeInv(knee(toe(L) - blackPoint) / knee(1 - blackPoint));
         return gray(grayFromL(L));
       }
 
       // ---- css ----
       const ON = 'html.' + CLASS;
-      const buildCss = () => {
-        let vars = '';
-        for (const k in NIGHT) vars += '\n    ' + k + ': ' + mapColor(k, NIGHT[k]) + ' !important;';
-        return `
-    ${ON}, ${ON} body {${vars}
+      function buildCss(palette) {
+        const vars = palette.vars;
+        const base = parse(vars[BASE] || FALLBACK[BASE]);
+        const blackPoint = toe(oklab(base).L);
+        const baseHex = (vars[BASE] || '').toLowerCase();
+        const isSurface = (k, v) =>
+          (k.startsWith('--background-color-') && !k.includes('inverted')) || v.toLowerCase() === baseHex;
+        let out = '';
+        for (const k in vars) out += '\n    ' + k + ': ' + mapColor(vars[k], isSurface(k, vars[k]), blackPoint) + ' !important;';
+        let css = `
+    ${ON}, ${ON} body {${out}
       color-scheme: dark;
     }
-    ${ON}, ${ON} body { background-color: #000 !important; }
-    ${ON} #mp-topbanner { background-color: var(--background-color-neutral-subtle) !important; }`;
-      };
+    ${ON}, ${ON} body { background-color: #000 !important; }`;
+        for (const [sel, value] of palette.rules || []) {
+          css += '\n  ' + sel + ' { background-color: ' + mapColor(value, true, blackPoint) + ' !important; }';
+        }
+        return css;
+      }
 
-      // ---- the choice ----
-      // Kept by the userscript manager, so it is shared by every domain above. A cookie on the
-      // current domain is the fallback for managers without GM_getValue.
-      const domain = location.hostname.split('.').slice(-2).join('.');
-      const hasGM = typeof GM_getValue === 'function' && typeof GM_setValue === 'function';
-      const isOn = () => hasGM
-        ? GM_getValue(KEY, false) === true
-        : document.cookie.split('; ').includes('tastefulOled=1');
-      const save = (on) => {
-        if (hasGM) GM_setValue(KEY, on);
-        else document.cookie = 'tastefulOled=' + (on ? '1; max-age=31536000' : '; max-age=0') + '; domain=.' + domain + '; path=/; samesite=lax; secure';
-      };
+      // ---- reading the wiki's own Dark mode palette ----
+      const sheetsOf = (skip) => [...document.styleSheets].filter((s) => s.ownerNode !== skip);
+      const rulesOf = (sheet) => { try { return sheet.cssRules; } catch (e) { return null; } }; // cross-origin
+      function walk(rules, fn, media) {
+        for (const rule of rules) {
+          if (rule.style) fn(rule, media);
+          if (rule.cssRules) walk(rule.cssRules, fn, rule.media ? rule.media.mediaText : media);
+        }
+      }
+      // Splits a selector list on its top-level commas.
+      function splitSelectors(text) {
+        const parts = [];
+        let depth = 0, start = 0;
+        for (let i = 0; i < text.length; i++) {
+          const ch = text[i];
+          if (ch === '(' || ch === '[') depth++;
+          else if (ch === ')' || ch === ']') depth--;
+          else if (ch === ',' && depth === 0) { parts.push(text.slice(start, i).trim()); start = i + 1; }
+        }
+        parts.push(text.slice(start).trim());
+        return parts;
+      }
+
+      function readPalette(skip) {
+        const names = new Set();
+        const rules = [];
+        const dark = {};
+        for (const sheet of sheetsOf(skip)) {
+          const list = rulesOf(sheet);
+          if (!list) continue;
+          walk(list, (rule, media) => {
+            const st = rule.style;
+            for (let i = 0; i < st.length; i++) {
+              const p = st[i];
+              if (!p.startsWith('--')) continue;
+              names.add(p);
+              // Portals: custom properties set on :root or html for dark color schemes.
+              if (media && media.includes('prefers-color-scheme: dark') && /^(:root|html)$/.test((rule.selectorText || '').trim())) {
+                dark[p] = st.getPropertyValue(p).trim();
+              }
+            }
+            // Hard-coded dark surfaces in Dark mode rules, e.g. wiki site styles.
+            const sel = rule.selectorText || '';
+            if (!sel.includes(NIGHT)) return;
+            const bg = st.getPropertyValue('background-color').trim();
+            const c = parse(bg);
+            // Only near-neutral dark grays: tinted panels (the Main Page boxes) keep their color.
+            if (!c || c.a < 1) return;
+            const o = oklab(c);
+            if (o.L > 0.5 || o.C > 0.015) return;
+            const mine = splitSelectors(sel).filter((s) => s.includes(NIGHT))
+              .map((s) => s.replace('.' + NIGHT, '.' + NIGHT + '.' + CLASS));
+            if (mine.length) rules.push([mine.join(', '), bg]);
+          });
+        }
+
+        const vars = {};
+        if (root.classList.contains(NIGHT)) {
+          // Wiki pages: the browser's own computed Dark mode values.
+          const cs = getComputedStyle(root);
+          for (const n of names) {
+            const v = cs.getPropertyValue(n).trim();
+            if (parse(v)) vars[n] = v;
+          }
+        } else {
+          for (const n in dark) if (parse(dark[n])) vars[n] = dark[n];
+        }
+        // Only trust a read that found a dark page background.
+        const base = parse(vars[BASE] || '');
+        if (!base || oklab(base).L > 0.4) return null;
+        return { vars, rules };
+      }
 
       // ---- keep the wiki on its Dark mode while the theme is on ----
       // Waits for <html> when the script runs before the parser has created it.
@@ -2090,26 +2044,57 @@
       const enforce = () => {
         if (!active) return;
         if (!root.classList.contains(CLASS)) root.classList.add(CLASS);
-        if (THEME.test(root.className)) root.className = root.className.replace(THEME, 'skin-theme-clientpref-night');
+        if (THEME.test(root.className)) root.className = root.className.replace(THEME, NIGHT);
       };
       new MutationObserver(enforce).observe(root, { attributes: true, attributeFilter: ['class'] });
       const setOn = (on) => {
         active = on;
         root.classList.toggle(CLASS, on);
         enforce();
+        if (on) refresh();
       };
 
       // ---- inject ----
       const style = document.createElement('style');
       style.id = 'tasteful-oled-wikipedia';
-      style.textContent = buildCss();
+      let palette = load(PALETTE_KEY, null);
+      if (!palette || !palette.vars || !palette.vars[BASE]) palette = { vars: { ...FALLBACK }, rules: [] };
+      // Saved rules belong to the site they were read on.
+      if (palette.host !== location.hostname) palette = { ...palette, rules: [] };
+      let lastCss = style.textContent = buildCss(palette);
       const mount = () => {
         const parent = document.head || root;
         if (style.parentNode !== parent || parent.lastElementChild !== style) parent.appendChild(style);
       };
       mount();
-      document.addEventListener('DOMContentLoaded', mount, { once: true });
+
+      // Re-read with the overrides switched off (no repaint happens in between).
+      function refresh() {
+        if (!active) return;
+        mount();
+        style.media = 'not all';
+        enforce();
+        const read = readPalette(style);
+        style.media = '';
+        if (!read) return;
+        const next = { vars: read.vars, rules: read.rules, host: location.hostname };
+        const css = buildCss(next);
+        if (css !== lastCss) { style.textContent = lastCss = css; }
+        if (JSON.stringify(next) !== JSON.stringify(palette)) { palette = next; store(PALETTE_KEY, next); }
+      }
+      let timer = 0;
+      const schedule = () => { clearTimeout(timer); timer = setTimeout(refresh, 150); };
+
       setOn(isOn());
+      document.addEventListener('DOMContentLoaded', () => { mount(); schedule(); }, { once: true });
+      window.addEventListener('load', schedule, { once: true });
+      // MediaWiki keeps loading module styles after the page has loaded.
+      document.addEventListener('load', (e) => { if (e.target.nodeName === 'LINK') schedule(); }, true);
+      new MutationObserver((muts) => {
+        for (const m of muts) for (const n of m.addedNodes) {
+          if (n !== style && (n.nodeName === 'STYLE' || n.nodeName === 'LINK')) return schedule();
+        }
+      }).observe(root, { childList: true, subtree: true });
 
       // ---- the "Tasteful OLED" option in each Color group ----
       // Desktop has one group in the Appearance menu. The mobile site can show two (the menu and
@@ -2118,7 +2103,7 @@
       const VALUE = 'tasteful-oled';
       const inputs = new Set();
       let count = 0;
-      const sync = () => { const on = isOn(); for (const i of inputs) if (on) i.checked = true; };
+      const sync = () => { if (isOn()) for (const i of inputs) i.checked = true; };
       const addOption = (form) => {
         if (form.querySelector('input[value="' + VALUE + '"]')) return;
         const night = form.querySelector('input[name="' + GROUP + '"][value="night"]');

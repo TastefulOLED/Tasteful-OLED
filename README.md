@@ -24,7 +24,7 @@ One userscript covers every site below. Install it once, and it picks the right 
 | GitHub | Neutral gray | Applies to the "Dark default" theme |
 | Letterboxd | Neutral gray | Light menus and panels are turned dark, and blue background textures are removed |
 | Reddit | Neutral gray | New Reddit, while its dark theme is on. Old Reddit isn't covered |
-| Wikipedia and its sister sites | Neutral gray | Pick **Tasteful OLED** under Appearance > Color. Covers every language, the mobile site, Wiktionary, Wikiquote, Wikibooks, Wikisource, Wikinews, Wikiversity, Wikivoyage, Wikidata, Wikifunctions, MediaWiki.org, Commons, Meta-Wiki and Wikispecies |
+| Wikipedia and its sister sites | Neutral gray | On by default, shown as **Tasteful OLED** under Appearance > Color. Pick Light, Dark or Automatic there to turn it off. Covers every language, the mobile site, Wiktionary, Wikiquote, Wikibooks, Wikisource, Wikinews, Wikiversity, Wikivoyage, Wikidata, Wikifunctions, MediaWiki.org, Commons, Meta-Wiki and Wikispecies |
 | YouTube | Neutral gray | Applies while YouTube's dark theme is on. The Ambient mode glow is turned off |
 | Radarr, Sonarr, Prowlarr | Keeps the app's tint | Self-hosted, on their default ports (7878, 8989, 9696) on localhost or your local network |
 
