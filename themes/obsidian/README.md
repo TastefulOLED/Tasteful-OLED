@@ -2,30 +2,55 @@
 
 An OLED and AMOLED friendly theme for [Obsidian](https://obsidian.md). Obsidian's own default dark theme brought down to black, with layered surfaces you can still tell apart.
 
-![Obsidian with its default dark theme on the left and Tasteful OLED on the right](https://raw.githubusercontent.com/TastefulOLED/Tasteful-OLED/main/themes/obsidian/before-after.png)
-
-Part of [Tasteful OLED](https://github.com/TastefulOLED/Tasteful-OLED), dark themes for the sites and apps you use every day.
+![Obsidian with its default dark theme on the left and Tasteful OLED on the right](before-after.png)
 
 ## Install
 
-**From Obsidian**
+Obsidian keeps themes per vault, in the vault's `.obsidian/themes` folder. Each theme is a folder holding a `theme.css` and a `manifest.json`.
 
-1. Open **Settings → Appearance** and select **Manage** next to **Themes**.
-2. Search for `Tasteful OLED` and select **Install and use**.
+1. Open the vault in Obsidian, then open **Settings → Appearance** and select the folder icon next to **Themes** (**Open themes folder**). It opens `.obsidian/themes` inside your vault, and creates it if it isn't there yet.
+2. In that folder, make a folder named exactly `Tasteful OLED`.
+3. Save [theme.css](https://raw.githubusercontent.com/TastefulOLED/Tasteful-OLED/main/themes/obsidian/theme.css) and [manifest.json](https://raw.githubusercontent.com/TastefulOLED/Tasteful-OLED/main/themes/obsidian/manifest.json) into it.
 
-Tasteful OLED only changes the dark theme, so set **Base color scheme** to **Dark**, or to **Adapt to system** with your system in dark mode.
-
-**By hand**
-
-Save [theme.css](https://raw.githubusercontent.com/TastefulOLED/Tasteful-OLED/main/themes/obsidian/theme.css) and [manifest.json](https://raw.githubusercontent.com/TastefulOLED/Tasteful-OLED/main/themes/obsidian/manifest.json) into `.obsidian/themes/Tasteful OLED/` inside your vault, then pick **Tasteful OLED** under **Settings → Appearance → Themes**. On Linux and macOS you can do it in one command from the vault folder:
+On Linux and macOS you can do steps 2 and 3 in one command. Run it from the vault folder, the one that holds `.obsidian`:
 
 ```sh
 for f in theme.css manifest.json; do curl -fLo ".obsidian/themes/Tasteful OLED/$f" --create-dirs "https://raw.githubusercontent.com/TastefulOLED/Tasteful-OLED/main/themes/obsidian/$f"; done
 ```
 
+On Windows, run this in PowerShell from the vault folder:
+
+```powershell
+New-Item -ItemType Directory -Force ".obsidian\themes\Tasteful OLED" | Out-Null
+foreach ($f in "theme.css", "manifest.json") { Invoke-WebRequest "https://raw.githubusercontent.com/TastefulOLED/Tasteful-OLED/main/themes/obsidian/$f" -OutFile ".obsidian\themes\Tasteful OLED\$f" }
+```
+
+The folder should end up like this:
+
+```
+Your vault/
+└── .obsidian/
+    └── themes/
+        └── Tasteful OLED/
+            ├── manifest.json
+            └── theme.css
+```
+
+## Apply the theme
+
+1. Open **Settings → Appearance**.
+2. Set **Base color scheme** to **Dark**. Tasteful OLED only changes the dark theme, so with **Light** you won't see a difference. **Adapt to system** works too, while your system is in dark mode.
+3. Under **Themes**, pick **Tasteful OLED** from the list.
+
+Obsidian saves your pick in the vault's `.obsidian/appearance.json`, so each vault is set up on its own. To use it in another vault, install it there too.
+
+**If Tasteful OLED isn't in the list**, check that the folder is named `Tasteful OLED`, sits directly in `.obsidian/themes`, and holds both files. Then close and reopen Settings, or restart Obsidian.
+
+To go back, pick **Default** under **Themes**.
+
 ## Update
 
-Installed from Obsidian, it updates with **Check for updates** in **Settings → Appearance**. Installed by hand, download both files again over the old ones.
+Obsidian doesn't update themes installed by hand. To get a newer version, download `theme.css` and `manifest.json` again over the old ones, then restart Obsidian or reload the vault.
 
 ## What it changes
 
@@ -48,8 +73,8 @@ Obsidian 1.15.1 on Linux.
 
 ## Building
 
-[generate.py](https://github.com/TastefulOLED/Tasteful-OLED/blob/main/themes/obsidian/generate.py) builds the theme from the dark theme in the installed Obsidian's `obsidian.asar`. After an Obsidian update, run `./generate.py`, or `./generate.py --install` to also copy it into every vault you've opened. To ship a change, bump `VERSION` in `generate.py`, run it, push the folder to [obsidian-tasteful-oled](https://github.com/TastefulOLED/obsidian-tasteful-oled) with `git subtree push --prefix=themes/obsidian obsidian main` and create a release tagged with the new version, with `theme.css` and `manifest.json` attached.
+[generate.py](generate.py) builds the theme from the dark theme in the installed Obsidian's `obsidian.asar`. After an Obsidian update, run `./generate.py`, or `./generate.py --install` to also copy it into every vault you've opened. Bump `VERSION` in `generate.py` when the theme changes.
 
 ## License
 
-[MIT](https://github.com/TastefulOLED/Tasteful-OLED/blob/main/LICENSE), like the rest of Tasteful OLED.
+[MIT](../../LICENSE), like the rest of the repo.
