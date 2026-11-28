@@ -12,6 +12,8 @@
  *   rolls in with a quadratic shoulder, so surfaces fade to black smoothly instead
  *   of clipping in visible steps.
  * - The black point sits on the darkest GitHub surface (#010409): only it is pure black.
+ * - Borders (border tokens and the 1px ring in floating shadows) are dimmed by scaling their
+ *   OKLab lightness by BORDER_DIM, so they separate surfaces without glowing against black.
  */
 export default {
   name: 'GitHub',
@@ -131,6 +133,7 @@ export default {
     // ---- settings ----
     const BLACK_POINT = 0.031;   // Lr of #010409, the darkest GitHub surface
     const KNEE = 0.02;           // shoulder width of the soft clip (in Lr units)
+    const BORDER_DIM = 0.7;      // OKLab lightness factor for borders (#3d444d → about #262626)
 
     // ---- colour maths (OKLab) ----
     const toLin = (c) => { c /= 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
@@ -159,9 +162,10 @@ export default {
     const hx = (n) => n.toString(16).padStart(2, '0');
     const HEX = /#[0-9a-f]{8}\b|#[0-9a-f]{6}\b|#[0-9a-f]{4}\b|#[0-9a-f]{3}\b/gi;
     const isSurface = (k) => /(bgColor|-bg\b|background|canvas|overlay-bgColor|backdrop)/i.test(k) && !/(fgColor|borderColor|iconColor)/i.test(k);
+    const isBorder = (k) => (/borderColor/i.test(k) && !/selected/i.test(k)) || /^--shadow-floating-/.test(k);
     const isNeutral = (o) => o.C < 0.004 || (o.C < 0.035 && o.h > 215 && o.h < 275);
 
-    function mapColor(hex, surface, bp) {
+    function mapColor(hex, surface, border, bp) {
       const c = parseHex(hex);
       if (c[3] === 0) return hex;
       const o = oklab(c[0], c[1], c[2]);
@@ -172,6 +176,7 @@ export default {
         const Lr = toe(L);
         L = toeInv(knee(Lr - bp) / knee(1 - bp));
       }
+      if (border) L *= BORDER_DIM;
       const g = grayFromL(L);
       return '#' + hx(g).repeat(3) + (c[3] < 255 ? hx(c[3]) : '');
     }
@@ -180,8 +185,8 @@ export default {
       const bp = BLACK_POINT;
       let out = '';
       for (const k in ORIGINAL) {
-        const surf = isSurface(k);
-        out += `\n    ${k}: ${ORIGINAL[k].replace(HEX, (h) => mapColor(h, surf, bp))} !important;`;
+        const surf = isSurface(k), border = isBorder(k);
+        out += `\n    ${k}: ${ORIGINAL[k].replace(HEX, (h) => mapColor(h, surf, border, bp))} !important;`;
       }
       return out;
     }
