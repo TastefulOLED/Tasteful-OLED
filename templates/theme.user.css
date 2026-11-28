@@ -1,0 +1,49 @@
+/* ==UserStyle==
+@name           APP_NAME OLED (Tasteful OLED)
+@namespace      github.com/TastefulOLED/Tasteful-OLED
+@version        0.1.0
+@description    OLED friendly APP_NAME theme. APP_NAME's own colors, brought close to black, with layered surfaces and soft contrast.
+@author         Tasteful OLED
+@homepageURL    https://github.com/TastefulOLED/Tasteful-OLED/tree/main/themes/app-slug
+@supportURL     https://github.com/TastefulOLED/Tasteful-OLED/issues
+@updateURL      https://raw.githubusercontent.com/TastefulOLED/Tasteful-OLED/main/themes/app-slug/app-slug.user.css
+@license        MIT
+@preprocessor   default
+==/UserStyle== */
+
+@-moz-document domain("example.com") {
+  /* Tasteful OLED scale */
+  :root {
+    /* The hue and saturation of the app's own dark background.
+       Read them from the app's dark theme in DevTools. 0 and 0% give a neutral near-black. */
+    --to-hue: 0;
+    --to-sat: 0%;
+
+    --to-bg: hsl(var(--to-hue) var(--to-sat) 3%);
+    --to-surface-1: hsl(var(--to-hue) var(--to-sat) 6%);
+    --to-surface-2: hsl(var(--to-hue) var(--to-sat) 9%);
+    --to-surface-3: hsl(var(--to-hue) var(--to-sat) 12%);
+    --to-surface-4: hsl(var(--to-hue) var(--to-sat) 15%);
+    --to-border: rgba(255, 255, 255, 0.08);
+    --to-text: #e6e6e6;
+    --to-text-muted: #a3a3a3;
+    --to-text-faint: #737373;
+  }
+
+  /* Point the app's own dark theme variables at the scale.
+     Find them in DevTools on :root or on the app's dark theme class.
+     These names are placeholders. */
+  :root {
+    --app-background: var(--to-bg);
+    --app-sidebar: var(--to-surface-1);
+    --app-card: var(--to-surface-2);
+    --app-menu: var(--to-surface-3);
+    --app-dialog: var(--to-surface-4);
+    --app-border: var(--to-border);
+    --app-text: var(--to-text);
+    --app-text-secondary: var(--to-text-muted);
+  }
+
+  /* Selector overrides, only for colors the app hard-codes.
+     Keep this section short. Class names break on app updates. */
+}

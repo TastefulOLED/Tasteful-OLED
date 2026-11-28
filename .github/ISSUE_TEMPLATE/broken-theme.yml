@@ -1,0 +1,38 @@
+name: Broken theme
+description: A theme stopped working, or something looks wrong.
+title: "Broken: "
+labels: ["broken"]
+body:
+  - type: input
+    id: theme
+    attributes:
+      label: Theme
+      placeholder: "Example: themes/youtube"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Theme version
+      description: The @version number shown in Stylus or your userscript manager.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser or app version
+      placeholder: "Example: Firefox 146, Stylus 2.3"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What's wrong
+      description: What you see, where in the app, and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Blur anything private.

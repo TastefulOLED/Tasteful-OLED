@@ -1,0 +1,46 @@
+name: Theme request
+description: Ask for a Tasteful OLED theme for an app or website.
+title: "Theme request: "
+labels: ["theme request"]
+body:
+  - type: input
+    id: app
+    attributes:
+      label: App or website
+      description: Name and link.
+      placeholder: "Example: Todoist, https://app.todoist.com"
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Where do you use it?
+      multiple: true
+      options:
+        - Web browser
+        - Desktop app
+        - Android
+        - iOS
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: dark-mode
+    attributes:
+      label: Does the app have its own dark mode?
+      options:
+        - "Yes"
+        - "No"
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: A screenshot of the app in its current dark mode helps a lot. Blur anything private.
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Parts of the app that bother you most, colors you'd want kept, and so on.
