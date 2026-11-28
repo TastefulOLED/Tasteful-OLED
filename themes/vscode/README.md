@@ -4,6 +4,18 @@ An OLED and AMOLED friendly theme for [Visual Studio Code](https://code.visualst
 
 ![VS Code with its default dark theme on the left and Tasteful OLED on the right](https://raw.githubusercontent.com/TastefulOLED/Tasteful-OLED/main/themes/vscode/before-after.png)
 
+## Screenshots
+
+Both screenshots are full 4K (3840×2160) captures of the same window at 160% scaling. Open them at full size to compare the layers pixel for pixel.
+
+**VS Code's default dark theme (Dark 2026)**
+
+![VS Code with its default dark theme at 4K](https://raw.githubusercontent.com/TastefulOLED/Tasteful-OLED/main/themes/vscode/before.png)
+
+**Tasteful OLED**
+
+![VS Code with Tasteful OLED at 4K](https://raw.githubusercontent.com/TastefulOLED/Tasteful-OLED/main/themes/vscode/after.png)
+
 ## Install
 
 Install [Tasteful OLED from the Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=TastefulOLED.tasteful-oled), or search for `Tasteful OLED` in VS Code's Extensions view.

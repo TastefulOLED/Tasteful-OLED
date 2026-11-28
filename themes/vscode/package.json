@@ -2,7 +2,7 @@
   "name": "tasteful-oled",
   "displayName": "Tasteful OLED",
   "description": "VS Code's default dark theme brought down to pure black for OLED screens, with layered surfaces you can still tell apart.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "publisher": "TastefulOLED",
   "license": "MIT",
   "icon": "icon.png",
