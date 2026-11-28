@@ -36,6 +36,8 @@ Apps get their own theme file, installed through the app's theme settings.
 | --- | --- | --- |
 | [Brave](https://brave.com) | Black | [Brave setup](themes/brave), using Brave's own ultra dark theme |
 | [Forgejo](https://forgejo.org) | Neutral gray | [Forgejo theme](themes/forgejo) |
+| [GNOME apps](https://apps.gnome.org) (GTK 4, libadwaita, GTK 3) | Neutral gray | [GNOME theme](themes/gnome) |
+| [KDE Plasma](https://kde.org/plasma-desktop/) and Qt apps | Neutral gray | [KDE color scheme](themes/kde) |
 | [VS Code](https://code.visualstudio.com) | Neutral gray | [VS Code theme](themes/vscode) |
 | [ZapFast](https://zapfast.rocks) | Keeps the app's tint | [ZapFast theme](themes/zapfast) |
 
