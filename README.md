@@ -34,6 +34,7 @@ Apps get their own theme file, installed through the app's theme settings.
 | App | Surfaces | Install |
 | --- | --- | --- |
 | [Forgejo](https://forgejo.org) | Neutral gray | [Forgejo theme](themes/forgejo) |
+| [VS Code](https://code.visualstudio.com) | Neutral gray | [VS Code theme](themes/vscode) |
 | [ZapFast](https://zapfast.rocks) | Keeps the app's tint | [ZapFast theme](themes/zapfast) |
 
 Want another site or app? [Request it](https://github.com/TastefulOLED/Tasteful-OLED/issues/new?template=theme-request.yml).

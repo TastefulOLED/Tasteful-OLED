@@ -1,0 +1,49 @@
+{
+  "name": "tasteful-oled",
+  "displayName": "Tasteful OLED",
+  "description": "VS Code's default dark theme brought down to pure black for OLED screens, with layered surfaces you can still tell apart.",
+  "version": "1.0.0",
+  "publisher": "TastefulOLED",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#000000",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TastefulOLED/Tasteful-OLED.git",
+    "directory": "themes/vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/TastefulOLED/Tasteful-OLED/issues"
+  },
+  "homepage": "https://github.com/TastefulOLED/Tasteful-OLED/tree/main/themes/vscode",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "oled",
+    "amoled",
+    "black",
+    "pure black",
+    "dark",
+    "dark theme",
+    "true black",
+    "theme",
+    "color theme"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "id": "Tasteful OLED",
+        "label": "Tasteful OLED",
+        "uiTheme": "vs-dark",
+        "path": "./themes/tasteful-oled-color-theme.json"
+      }
+    ]
+  }
+}
