@@ -7,7 +7,8 @@
  *   the cascade is exactly Google's own.
  * - Surfaces: opaque (or translucent) colours that are low in chroma (OKLab C < 0.045) and no
  *   lighter than OKLab L 0.46, used as a background, border or outline colour, or as a custom
- *   property holding a single colour. Text colours, links, accent blues (the selected filter
+ *   property holding a single colour. Gradient stops and var() fallbacks count too (the AI
+ *   Overview's "Show more" fade, the loading shimmer). Text colours, links, accent blues (the selected filter
  *   chips, buttons), images and video are never touched.
  * - Monotone: each surface becomes an achromatic gray at the same OKLab lightness, so the
  *   blue-gray surfaces become neutral gray.
@@ -55,7 +56,7 @@ export default {
     const EPS = 0.01;          // how quickly a surface reaches that step (in Lr units)
     const SLOPE = 0.3;         // spacing kept between the layers above it
     const BORDER_SLOPE = 0.75; // borders and outlines keep more of their contrast
-    const PROPS = /^(background|background-color|border(-(top|right|bottom|left|block|inline)(-(start|end))?)?(-color)?|outline(-color)?|column-rule(-color)?)$/;
+    const PROPS = /^(background|background-color|background-image|border(-(top|right|bottom|left|block|inline)(-(start|end))?)?(-color)?|outline(-color)?|column-rule(-color)?)$/;
 
     // ---- colour maths (OKLab) ----
     const toLin = (c) => { c /= 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
@@ -135,6 +136,7 @@ export default {
     // Border and outline colours use BORDER_SLOPE. Google also draws borders through variables,
     // so every variable used in a border or outline declaration is mapped as a border too.
     const BORDER = /^(border|outline|column-rule)/;
+    const SHORTHANDS = ['background', 'border', 'border-top', 'border-right', 'border-bottom', 'border-left', 'outline'];
     const borderVars = new Set();
     const customs = new Map();       // variable name → [{ style, value }] with the original value
     function collectBorderVars(rules) {
@@ -176,14 +178,25 @@ export default {
         if (custom) {                                 // only variables that hold one colour
           next = remap(v, borderVars.has(p) ? BORDER_SLOPE : SLOPE);
           if (next) { if (!customs.has(p)) customs.set(p, []); customs.get(p).push({ style, value: v }); }
-        } else if (!v.includes('var(')) {
-          const slope = BORDER.test(p) ? BORDER_SLOPE : SLOPE;
-          let changed = false;
-          next = v.replace(COLOR, (s) => { const r = remap(s, slope); if (r) { changed = true; return r; } return s; });
-          if (!changed) next = null;
+        } else {
+          next = remapAll(v, BORDER.test(p) ? BORDER_SLOPE : SLOPE);
         }
         if (next) style.setProperty(p, next, style.getPropertyPriority(p));
       }
+      // A shorthand built from var() leaves its longhands empty, so its literal colours (a
+      // gradient stop, a var() fallback) are only reachable through the shorthand itself.
+      for (const p of SHORTHANDS) {
+        const v = style.getPropertyValue(p);
+        if (!v.includes('var(')) continue;
+        const next = remapAll(v, BORDER.test(p) ? BORDER_SLOPE : SLOPE);
+        if (next) style.setProperty(p, next, style.getPropertyPriority(p));
+      }
+    }
+    // every literal colour in a value (gradient stops, var() fallbacks), or null if none changed
+    function remapAll(v, slope) {
+      let changed = false;
+      const out = v.replace(COLOR, (s) => { const r = remap(s, slope); if (r) { changed = true; return r; } return s; });
+      return changed ? out : null;
     }
     function walk(rules, inLight) {
       for (const r of rules) {
