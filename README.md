@@ -33,7 +33,7 @@ Apps get their own theme file, installed through the app's theme settings.
 
 | App | Surfaces | Install |
 | --- | --- | --- |
-| [Brave](https://brave.com) | Neutral gray | [Brave theme](themes/brave) |
+| [Brave](https://brave.com) | Black | [Brave setup](themes/brave), using Brave's own ultra dark theme |
 | [Forgejo](https://forgejo.org) | Neutral gray | [Forgejo theme](themes/forgejo) |
 | [VS Code](https://code.visualstudio.com) | Neutral gray | [VS Code theme](themes/vscode) |
 | [ZapFast](https://zapfast.rocks) | Keeps the app's tint | [ZapFast theme](themes/zapfast) |
