@@ -17,7 +17,7 @@
   ./generate.py --install   also copies it to ~/.config/zed/themes
   ./generate.py --source F  reads One Dark from a local one.json instead
 
-After a Zed update, run ./generate.py and bump "version" in extension.toml.
+After a Zed update, run ./generate.py.
 """
 import argparse
 import json
