@@ -1,7 +1,7 @@
 {
   "name": "Tasteful OLED",
   "namespace": "https://github.com/TastefulOLED/Tasteful-OLED",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "OLED friendly dark themes for {sites}. One script, no settings.",
   "author": "Tasteful OLED",
   "license": "MIT",

@@ -21,6 +21,7 @@ One userscript covers every site below. Install it once, and it picks the right 
 | Site | Surfaces | Notes |
 | --- | --- | --- |
 | AniList | Neutral gray | Applies while AniList's dark theme is on |
+| Claude | Neutral gray | Applies while Claude's dark theme is on, or System with a dark system theme. The page is pure black, and the sidebar, cards, composer and menus stay a step above it |
 | GitHub | Neutral gray | Applies to the "Dark default" theme |
 | Letterboxd | Neutral gray | Light menus and panels are turned dark, and blue background textures are removed |
 | Nyaa | Neutral gray | On by default, built from Nyaa's dark theme whatever its Dark Mode is set to. The navbar is lifted to a gray step above the black page. Use **Tasteful OLED: Toggle** in the footer to turn it off and back to Nyaa's Light or Dark theme |
