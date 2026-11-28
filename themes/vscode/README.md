@@ -6,7 +6,7 @@ An OLED and AMOLED friendly theme for [Visual Studio Code](https://code.visualst
 
 ## Install
 
-In VS Code, install [Tasteful OLED from the Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=TastefulOLED.tasteful-oled). VSCodium, Cursor, Windsurf and other editors that use Open VSX get it from [Open VSX](https://open-vsx.org/extension/TastefulOLED/tasteful-oled). In either case you can also search for `Tasteful OLED` in the Extensions view.
+Install [Tasteful OLED from the Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=TastefulOLED.tasteful-oled), or search for `Tasteful OLED` in VS Code's Extensions view.
 
 Then open the Command Palette, run **Preferences: Color Theme** and pick **Tasteful OLED**.
 
