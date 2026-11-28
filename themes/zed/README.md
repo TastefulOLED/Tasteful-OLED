@@ -67,7 +67,7 @@ Zed 1.30.2 on Linux.
 
 ## Building
 
-[generate.py](https://github.com/TastefulOLED/Tasteful-OLED/blob/main/themes/zed/generate.py) builds the theme from One Dark in Zed's source, at the release tag of the installed Zed. After a Zed update, run `./generate.py`, or `./generate.py --install` to also copy it into `~/.config/zed/themes`.
+[generate.py](https://github.com/TastefulOLED/Tasteful-OLED/blob/main/themes/zed/generate.py) builds the theme from One Dark in Zed's source, at the release tag of the installed Zed. After a Zed update, run `./generate.py`, or `./generate.py --install` to also copy it into `~/.config/zed/themes`. Then bump `version` in [extension.toml](extension.toml), since Zed's extension registry only ships a new version when that number goes up.
 
 ## License
 
