@@ -575,14 +575,17 @@
    *   The first term lifts every real surface to at least the first visible step above black
    *   (#050505), so the lowest layers don't vanish into the page. The second keeps the layers
    *   above it evenly spaced, at 30% of their original distance from black. Cards land around
-   *   #090909, the search box #0d0d0d, menus and pop-ups #111111, borders #121212 to #151515,
-   *   down from #181818 to #313131 with a plain shift.
+   *   #080808, the search box #0c0c0c, menus and pop-ups #111111.
+   * - Borders: border and outline colours, and the variables Google draws them with, use the same
+   *   curve with a slope of 0.75 instead of 0.3, so dividers and outlines stay clearly visible
+   *   (#3c4043 → #1d1d1d, #444746 → #222222, #4d5156 → #2a2a2a).
    * - A few grays sit just below the page (the footer, some popups). They are reflected around the
    *   black point so they stay a step above black. Colours already near black are left alone.
    * - Shadows: Google's dark theme draws them in dark grays (rgba(23,23,23,.9)) and some in light
    *   grays. On a black page those are lighter than what's behind them, so they read as an outer
    *   glow. Every shadow colour (box-shadow, drop-shadow() filters and shadow variables) becomes
-   *   black at the same opacity, so a shadow can only darken.
+   *   black at the same opacity, so a shadow can only darken. Shadow layers with no blur
+   *   (inset 0 0 0 1px, the Images chips' outline) are outlines, so they get the border curve.
    * - Applies only while the page background is dark, so Google's light theme is untouched.
    */
   sites.push({
@@ -607,6 +610,7 @@
       const FLOOR = 5;           // first visible step above black, as an sRGB gray level
       const EPS = 0.01;          // how quickly a surface reaches that step (in Lr units)
       const SLOPE = 0.3;         // spacing kept between the layers above it
+      const BORDER_SLOPE = 0.75; // borders and outlines keep more of their contrast
       const PROPS = /^(background|background-color|border(-(top|right|bottom|left|block|inline)(-(start|end))?)?(-color)?|outline(-color)?|column-rule(-color)?)$/;
 
       // ---- colour maths (OKLab) ----
@@ -627,7 +631,7 @@
       const toe = (L) => 0.5 * (K3 * L - K1 + Math.sqrt((K3 * L - K1) ** 2 + 4 * K2 * K3 * L));
       const toeInv = (Lr) => (Lr * Lr + K1 * Lr) / (K3 * (Lr + K2));
       const LIFT = toe(Math.cbrt(toLin(FLOOR)));            // Lr of the FLOOR gray
-      const curve = (x) => (x <= 0 ? 0 : LIFT * (1 - Math.exp(-x / EPS)) + SLOPE * x);
+      const curve = (x, slope) => (x <= 0 ? 0 : LIFT * (1 - Math.exp(-x / EPS)) + slope * x);
 
       const COLOR = /#[0-9a-f]{3,8}\b|rgba?\([^)]*\)/gi;
       function parse(v) {
@@ -646,7 +650,7 @@
 
       let blackPoint = null;     // toe lightness of the page background, set once dark is detected
       // colour string → replacement string, or null to leave it alone
-      function remap(str) {
+      function remap(str, slope) {
         const c = parse(str);
         if (!c || c[3] < MIN_ALPHA) return null;
         const [L, a, b] = oklab(c[0], c[1], c[2]);
@@ -656,22 +660,59 @@
           if (Lr < blackPoint * MIRROR) return null;     // already near black
           Lr = 2 * blackPoint - Lr;
         }
-        const g = toSrgb(toeInv(curve(Lr - blackPoint)) ** 3);
+        const g = toSrgb(toeInv(curve(Lr - blackPoint, slope)) ** 3);
         return c[3] >= 1 ? 'rgb(' + g + ', ' + g + ', ' + g + ')' : 'rgba(' + g + ', ' + g + ', ' + g + ', ' + c[3] + ')';
       }
 
       // ---- shadows: same opacity, but black ----
       const SHADOW = /^(box-shadow|text-shadow|filter|-webkit-box-shadow)$/;
       const isShadowValue = (v) => /\d(px|em|rem)\b/.test(v) && /#[0-9a-f]{3,8}\b|rgba?\(/i.test(v) && !/^\s*(#[0-9a-f]{3,8}|rgba?\([^)]*\))\s*$/i.test(v);
+      // A layer with no blur (inset 0 0 0 1px ...) is a crisp ring that Google uses as an outline,
+      // so it gets the border curve instead.
       function blackShadow(v) {
         let changed = false;
-        const out = v.replace(COLOR, (s) => {
-          const c = parse(s);
-          if (!c || (c[0] === 0 && c[1] === 0 && c[2] === 0)) return s;
-          changed = true;
-          return 'rgba(0, 0, 0, ' + c[3] + ')';
-        });
+        const out = v.split(/,(?![^(]*\))/).map((layer) => {
+          const lengths = layer.replace(COLOR, ' ').match(/-?\d*\.?\d+(px|em|rem)?/g) || [];
+          const ring = !(parseFloat(lengths[2]) > 0);
+          return layer.replace(COLOR, (s) => {
+            const c = parse(s);
+            if (!c) return s;
+            const next = ring ? remap(s, BORDER_SLOPE)
+              : c[0] || c[1] || c[2] ? 'rgba(0, 0, 0, ' + c[3] + ')' : null;
+            if (!next) return s;
+            changed = true;
+            return next;
+          });
+        }).join(',');
         return changed ? out : null;
+      }
+
+      // ---- borders ----
+      // Border and outline colours use BORDER_SLOPE. Google also draws borders through variables,
+      // so every variable used in a border or outline declaration is mapped as a border too.
+      const BORDER = /^(border|outline|column-rule)/;
+      const borderVars = new Set();
+      const customs = new Map();       // variable name → [{ style, value }] with the original value
+      function collectBorderVars(rules) {
+        let found = false;
+        for (const r of rules) {
+          if (r.cssRules) found = collectBorderVars(r.cssRules) || found;
+          if (!r.style || !r.cssText.includes('var(')) continue;
+          // cssText, not the longhands: a shorthand built from var() leaves its longhands empty
+          for (const decl of r.cssText.matchAll(/(?:^|[{;\s])(?:border|outline|column-rule)[\w-]*\s*:([^;}]*)/g)) {
+            for (const m of decl[1].matchAll(/var\((--[\w-]+)/g)) {
+              if (borderVars.has(m[1])) continue;
+              borderVars.add(m[1]);
+              found = true;
+              // already rewritten as a surface: redo it from the original value
+              for (const d of customs.get(m[1]) || []) {
+                const next = remap(d.value, BORDER_SLOPE);
+                if (next) d.style.setProperty(m[1], next, d.style.getPropertyPriority(m[1]));
+              }
+            }
+          }
+        }
+        return found;
       }
 
       // ---- rewriting Google's rules in place ----
@@ -688,10 +729,13 @@
             continue;
           }
           if (!custom && !PROPS.test(p)) continue;
-          if (custom) next = remap(v);                  // only variables that hold one colour
-          else if (!v.includes('var(')) {
+          if (custom) {                                 // only variables that hold one colour
+            next = remap(v, borderVars.has(p) ? BORDER_SLOPE : SLOPE);
+            if (next) { if (!customs.has(p)) customs.set(p, []); customs.get(p).push({ style, value: v }); }
+          } else if (!v.includes('var(')) {
+            const slope = BORDER.test(p) ? BORDER_SLOPE : SLOPE;
             let changed = false;
-            next = v.replace(COLOR, (s) => { const r = remap(s); if (r) { changed = true; return r; } return s; });
+            next = v.replace(COLOR, (s) => { const r = remap(s, slope); if (r) { changed = true; return r; } return s; });
             if (!changed) next = null;
           }
           if (next) style.setProperty(p, next, style.getPropertyPriority(p));
@@ -708,7 +752,7 @@
       function scanSheet(sheet) {
         let rules;
         try { rules = sheet.cssRules; } catch (e) { return; } // cross-origin sheet
-        if (rules) walk(rules, false);
+        if (rules) { collectBorderVars(rules); walk(rules, false); }
       }
 
       // ---- dark detection: the page's own background ----
@@ -729,6 +773,8 @@
 
       function scanAll() {
         if (!detect()) return;
+        // Border variables first, so a variable defined before the rule that uses it is mapped right.
+        for (const sheet of document.styleSheets) { try { collectBorderVars(sheet.cssRules); } catch (e) {} }
         for (const sheet of document.styleSheets) scanSheet(sheet);
         for (const el of document.querySelectorAll('[style]')) fixStyle(el.style);
       }
