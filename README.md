@@ -25,6 +25,7 @@ One userscript covers every site below. Install it once, and it picks the right 
 | Letterboxd | Neutral gray | Light menus and panels are turned dark, and blue background textures are removed |
 | Nyaa | Neutral gray | On by default, built from Nyaa's dark theme whatever its Dark Mode is set to. The navbar is lifted to a gray step above the black page. Use **Tasteful OLED: Toggle** in the footer to turn it off and back to Nyaa's Light or Dark theme |
 | Reddit | Neutral gray | New Reddit, while its dark theme is on. Old Reddit isn't covered |
+| SeaDex | Neutral gray | Applies while SeaDex's dark theme is on |
 | Wikipedia and its sister sites | Neutral gray | On by default, shown as **Tasteful OLED** under Appearance > Color. Pick Light, Dark or Automatic there to turn it off. Covers every language, the mobile site, Wiktionary, Wikiquote, Wikibooks, Wikisource, Wikinews, Wikiversity, Wikivoyage, Wikidata, Wikifunctions, MediaWiki.org, Commons, Meta-Wiki and Wikispecies |
 | YouTube | Neutral gray | Applies while YouTube's dark theme is on. The Ambient mode glow is turned off |
 | Radarr, Sonarr, Prowlarr | Keeps the app's tint | Self-hosted, on their default ports (7878, 8989, 9696) on localhost or your local network |
