@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+- The README has full-size 4K screenshots of VS Code with its default dark theme and with Tasteful OLED.
+
 ## 1.0.1
 
 - The README no longer links to Open VSX. The theme is only on the Visual Studio Marketplace.
