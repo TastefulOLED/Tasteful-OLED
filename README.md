@@ -41,6 +41,7 @@ Apps get their own theme file, installed through the app's theme settings.
 | [GNOME apps](https://apps.gnome.org) (GTK 4, libadwaita, GTK 3) | Neutral gray | [GNOME theme](themes/gnome) |
 | [KDE Plasma](https://kde.org/plasma-desktop/) and Qt apps | Neutral gray | [KDE color scheme](themes/kde) |
 | [VS Code](https://code.visualstudio.com) | Neutral gray | [VS Code theme](themes/vscode) |
+| [Zed](https://zed.dev) | Neutral gray | [Zed theme](themes/zed) |
 | [ZapFast](https://zapfast.rocks) | Keeps the app's tint | [ZapFast theme](themes/zapfast) |
 
 Want another site or app? [Request it](https://github.com/TastefulOLED/Tasteful-OLED/issues/new?template=theme-request.yml).
