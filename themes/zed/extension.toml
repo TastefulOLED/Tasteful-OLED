@@ -1,7 +1,0 @@
-id = "tasteful-oled-theme"
-name = "Tasteful OLED"
-version = "1.0.0"
-schema_version = 1
-authors = ["Tasteful OLED contributors"]
-description = "Zed's default dark theme (One Dark) brought down to pure black for OLED screens, with layered surfaces you can still tell apart."
-repository = "https://github.com/TastefulOLED/Tasteful-OLED"
