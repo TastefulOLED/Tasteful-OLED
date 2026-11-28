@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Tasteful OLED",
+  "version": "1.0.0",
+  "description": "Brave's own dark theme brought down to black, with layered surfaces you can still tell apart.",
+  "theme": {
+    "colors": {
+      "frame": [3, 3, 3],
+      "frame_inactive": [3, 3, 3],
+      "background_tab": [3, 3, 3],
+      "background_tab_inactive": [3, 3, 3],
+      "toolbar": [29, 29, 29],
+      "tab_text": [205, 205, 205],
+      "tab_background_text": [151, 151, 151],
+      "tab_background_text_inactive": [151, 151, 151],
+      "toolbar_text": [228, 228, 228],
+      "toolbar_button_icon": [228, 228, 228],
+      "bookmark_text": [228, 228, 228],
+      "omnibox_background": [0, 0, 0],
+      "omnibox_text": [228, 228, 228],
+      "ntp_background": [0, 0, 0],
+      "ntp_text": [228, 228, 228],
+      "ntp_link": [228, 228, 228],
+      "toolbar_separator": [20, 20, 20]
+    },
+    "properties": {
+      "ntp_background_alignment": "bottom"
+    }
+  }
+}
