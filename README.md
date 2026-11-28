@@ -23,6 +23,7 @@ One userscript covers every site below. Install it once, and it picks the right 
 | AniList | Neutral gray | Applies while AniList's dark theme is on |
 | GitHub | Neutral gray | Applies to the "Dark default" theme |
 | Letterboxd | Neutral gray | Light menus and panels are turned dark, and blue background textures are removed |
+| Nyaa | Neutral gray, with accents from the Nyaa favicon | A new theme instead of a lowered one: Nyaa's dark theme is replaced, not adjusted. On by default. Use **Tasteful OLED: Toggle** in the footer to turn it off and back to Nyaa's Light or Dark theme |
 | Reddit | Neutral gray | New Reddit, while its dark theme is on. Old Reddit isn't covered |
 | Wikipedia and its sister sites | Neutral gray | On by default, shown as **Tasteful OLED** under Appearance > Color. Pick Light, Dark or Automatic there to turn it off. Covers every language, the mobile site, Wiktionary, Wikiquote, Wikibooks, Wikisource, Wikinews, Wikiversity, Wikivoyage, Wikidata, Wikifunctions, MediaWiki.org, Commons, Meta-Wiki and Wikispecies |
 | YouTube | Neutral gray | Applies while YouTube's dark theme is on. The Ambient mode glow is turned off |
