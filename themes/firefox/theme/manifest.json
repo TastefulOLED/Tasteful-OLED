@@ -1,0 +1,57 @@
+{
+  "manifest_version": 2,
+  "name": "Tasteful OLED",
+  "version": "1.0.0",
+  "description": "Firefox's own dark theme brought down to black, with layered surfaces you can still tell apart.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "tasteful-oled@tastefuloled",
+      "strict_min_version": "128.0"
+    }
+  },
+  "theme": {
+    "colors": {
+      "button_background_active": "rgba(152, 152, 152, 0.4)",
+      "button_background_hover": "rgba(152, 152, 152, 0.25)",
+      "frame": "#0c0c0c",
+      "frame_inactive": "#0c0c0c",
+      "icons": "#e5e5e5",
+      "icons_attention": "#b0b0b0",
+      "ntp_background": "#020202",
+      "ntp_text": "#fbfbfb",
+      "popup": "#000000",
+      "popup_border": "#272727",
+      "popup_highlight": "rgba(152, 152, 152, 0.25)",
+      "popup_highlight_text": "#f1f1f1",
+      "popup_text": "#f1f1f1",
+      "sidebar": "#020202",
+      "sidebar_border": "rgba(39, 39, 39, 0.5)",
+      "sidebar_highlight": "rgba(152, 152, 152, 0.25)",
+      "sidebar_highlight_text": "#f9f9f9",
+      "sidebar_text": "#f9f9f9",
+      "tab_background_separator": "#272727",
+      "tab_background_text": "#f1f1f1",
+      "tab_line": "rgba(0, 0, 0, 0)",
+      "tab_loading": "#b0b0b0",
+      "tab_selected": "#000000",
+      "tab_text": "#f1f1f1",
+      "toolbar": "#040404",
+      "toolbar_bottom_separator": "rgba(39, 39, 39, 0.5)",
+      "toolbar_field": "#000000",
+      "toolbar_field_border": "#272727",
+      "toolbar_field_border_focus": "#3f3f3f",
+      "toolbar_field_focus": "#000000",
+      "toolbar_field_highlight": "rgba(152, 152, 152, 0.4)",
+      "toolbar_field_highlight_text": "#fcfcfc",
+      "toolbar_field_text": "#e5e5e5",
+      "toolbar_field_text_focus": "#e5e5e5",
+      "toolbar_text": "#fcfcfc",
+      "toolbar_top_separator": "rgba(39, 39, 39, 0.5)",
+      "toolbar_vertical_separator": "rgba(39, 39, 39, 0.5)"
+    },
+    "properties": {
+      "color_scheme": "dark",
+      "content_color_scheme": "dark"
+    }
+  }
+}

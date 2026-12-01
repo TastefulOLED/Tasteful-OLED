@@ -42,6 +42,7 @@ Apps get their own theme file, installed through the app's theme settings.
 | App | Surfaces | Install |
 | --- | --- | --- |
 | [Brave](https://brave.com) | Black | [Brave setup](themes/brave), using Brave's own ultra dark theme |
+| [Firefox](https://www.firefox.com) | Neutral gray | [Firefox theme](https://addons.mozilla.org/firefox/addon/tasteful-oled/) on addons.mozilla.org, [details](themes/firefox) |
 | [Forgejo](https://forgejo.org) | Neutral gray | [Forgejo theme](themes/forgejo) |
 | [GNOME apps](https://apps.gnome.org) (GTK 4, libadwaita, GTK 3) | Neutral gray | [GNOME theme](themes/gnome) |
 | [KDE Plasma](https://kde.org/plasma-desktop/) and Qt apps | Neutral gray | [KDE color scheme](themes/kde) |
